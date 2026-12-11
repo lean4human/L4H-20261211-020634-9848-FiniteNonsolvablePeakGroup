@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "There exists a finite group $G$ that is not solvable",
+      "id": "finite-group",
+      "lean_fragment": "∃ (G : Type) (_ : Group G) (_ : Finite G),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree of an irreducible complex character is the dimension of its corresponding irreducible representation over $\\mathbb C$.",
+      "id": "irreducible-complex-degrees",
+      "lean_fragment": "let degrees : Set ℕ :=\n      {d | ∃ V : FDRep ℂ G, CategoryTheory.Simple V ∧ Module.finrank ℂ V = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\exists d\\in d(G)\\ \\forall e\\in d(G),\\quad e\\mid d.\n$$",
+      "id": "greatest-degree-under-divisibility",
+      "lean_fragment": "(∃ d ∈ degrees, ∀ e ∈ degrees, e ∣ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A group is solvable when it has a finite subnormal series with abelian factors.",
+      "id": "failure-of-solvability",
+      "lean_fragment": "(∃ d ∈ degrees, ∀ e ∈ degrees, e ∣ d) ∧ ¬ Group.IsSolvable G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c3eb1f1d4b7e5b542441aa26a2753e1ca9fd768a",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the existence of a finite nonsolvable group with an attained irreducible complex character degree divisible by every irreducible complex character degree of the same group. The paper supplies a Frobenius group with an abelian kernel and a nonsolvable special linear quotient.",
+      "credit": "Yuri Bahturin, Lucio Centrone and Kauê Pereira raise the solvability question in Section 4.4 and give the counterexample in Proposition 30. Trureturing supplies formal results for the peak property of the semidirect product and the nonsolvability of its special linear quotient.",
+      "motivation": "A finite group can be solvable without its group algebra admitting a regular quantum commutative decomposition. The paper considers the converse. By the character degree criterion, this asks whether every finite peak group is solvable.",
+      "statement": "Must every finite peak group be solvable? The authors give a negative answer. There exists a finite group $G$ that is not solvable and whose irreducible complex character degrees have a greatest element in the divisibility order. Writing $d(G)$ for the set of these degrees, the peak condition is\n$$\n\\exists d\\in d(G)\\ \\forall e\\in d(G),\\quad e\\mid d.\n$$",
+      "title": "Existence of a finite nonsolvable peak group"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述有限不可解峰群的存在性，要求有一个实际出现的不可约复特征标次数，且该群的所有不可约复特征标次数都整除它。论文用具有阿贝尔核和不可解特殊线性商群的 Frobenius 群给出见证。",
+      "credit": "Yuri Bahturin、Lucio Centrone 和 Kauê Pereira 在第 4.4 节提出可解性问题，并在命题 30 给出反例。Trureturing 为半直积的峰性和特殊线性商群的不可解性提供了形式化结果。",
+      "motivation": "可解有限群的群代数未必具有正则量子交换分解。论文由此考察反方向。根据其中的特征标次数判据，这等价于询问每个有限峰群是否都可解。",
+      "statement": "每个有限峰群都可解吗？原作者给出了否定答案。存在一个不可解的有限群 $G$，其不可约复特征标的次数集合在整除偏序下有最大元。记该次数集合为 $d(G)$，峰群条件为\n$$\n\\exists d\\in d(G)\\ \\forall e\\in d(G),\\quad e\\mid d.\n$$",
+      "title": "有限不可解峰群的存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-020634-9848-FiniteNonsolvablePeakGroup",
+  "review_scope": {
+    "boundary_cases": "The trivial group is peak and solvable and therefore supplies no witness. A degree bounding the others under divisibility has to occur in the set. A singleton set satisfies the peak condition with its unique element.",
+    "correspondence": {
+      "conclusion": "A finite group exists that is both peak and nonsolvable. One actual irreducible degree is chosen and all degrees in the same set divide it. The failure of solvability applies to the same witness.",
+      "correspondence": "The three outer existential binders give the carrier, group structure and finiteness. Simple finite-dimensional complex representations supply exactly the degrees. Membership, universal divisibility and negated solvability encode the two required properties of the witness.",
+      "definitions": "The source defines the degree set by irreducible character degrees and peakness by a greatest element in the divisibility order. Over the complex numbers, that degree is the dimension of a simple finite-dimensional representation. The paper defines solvability by a finite subnormal series with abelian factors.",
+      "hypotheses": "The witness carries a group structure and is finite. The degree set ranges over complex representations of this same group.",
+      "reviewer": "site-review-VAabzSI9w4JP3uWcRgUnEJZEN2RHCqDNA0-FkFuFK-o",
+      "scope": "This is the negative answer to the independent solvability question on page 9. The source gives it in Proposition 30 parts b and c. The structural dichotomy with conditions on a Frobenius complement is the later Conjecture 31.",
+      "source_statement": "The opening paragraph of Section 4.4 considers the converse of the implication under discussion. By Proposition 18 on page 7 this asks whether every finite peak group is solvable. Proposition 30 on page 12 supplies a finite nonsolvable peak group."
+    },
+    "dependencies": "Proposition 18 connects peakness with the group algebra decomposition. Equation five and Proposition 30 give the witnessed answer. The Lean statement uses Mathlib representations and group solvability.",
+    "domains": "The witness is a finite group. Its character degrees are natural numbers obtained from finite-dimensional representations over the complex numbers.",
+    "nonvacuity": "The trivial representation gives a degree for any finite group. The existential condition demands an attained greatest degree. The group constructed on page 12 explicitly satisfies both conjuncts.",
+    "preparer": "site-publication-c3eb1f1d4b7e5b542441aa26a2753e1ca9fd768a",
+    "reviewer": "site-review-VAabzSI9w4JP3uWcRgUnEJZEN2RHCqDNA0-FkFuFK-o",
+    "source_sha256": "05420af7a3050603014e27d322bfacd762ec2ea8a3ff57794c9cead06773ad30",
+    "target_digest": "e3c448b57e3fffe101d91eff98d44e38327a41645a2e41a9f6b47b2551365d3d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yuri Bahturin",
+      "Lucio Centrone",
+      "Kauê Pereira"
+    ],
+    "locator": "Peak group and solvability definitions in Section 4 on page 7, the opening of Section 4.4 on page 9, and Section 4.5, Proposition 30 parts b and c, on page 12.",
+    "path": "README.md",
+    "prior_credit": "Bahturin, Centrone and Pereira give the counterexample. The fixed Trureturing development formalizes the peak property of the semidirect product and the nonsolvability of its special linear quotient.",
+    "revision": "c3eb1f1d4b7e5b542441aa26a2753e1ca9fd768a",
+    "sha256": "05420af7a3050603014e27d322bfacd762ec2ea8a3ff57794c9cead06773ad30"
+  },
+  "source_digest": "05420af7a3050603014e27d322bfacd762ec2ea8a3ff57794c9cead06773ad30",
+  "sources": {
+    "README.md": {
+      "sha256": "05420af7a3050603014e27d322bfacd762ec2ea8a3ff57794c9cead06773ad30"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (G : Type) (_ : Group G) (_ : Finite G),\n    let degrees : Set ℕ :=\n      {d | ∃ V : FDRep ℂ G, CategoryTheory.Simple V ∧ Module.finrank ℂ V = d}\n    (∃ d ∈ degrees, ∀ e ∈ degrees, e ∣ d) ∧ ¬ Group.IsSolvable G\n",
+    "state": "preparing",
+    "target_digest": "e3c448b57e3fffe101d91eff98d44e38327a41645a2e41a9f6b47b2551365d3d"
+  },
+  "target_id": "proposition"
+}
