@@ -24,6 +24,30 @@
           "value": "该结果说明，不可约特征标次数在整除偏序下具有最大元，仍不足以推出群可解。反例具有阿贝尔 Frobenius 核和不可解的商群。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group is peak and solvable and therefore supplies no witness. A degree bounding the others under divisibility has to occur in the set. A singleton set satisfies the peak condition with its unique element.",
+        "correspondence": {
+          "conclusion": "A finite group exists that is both peak and nonsolvable. One actual irreducible degree is chosen and all degrees in the same set divide it. The failure of solvability applies to the same witness.",
+          "correspondence": "The three outer existential binders give the carrier, group structure and finiteness. Simple finite-dimensional complex representations supply exactly the degrees. Membership, universal divisibility and negated solvability encode the two required properties of the witness.",
+          "definitions": "The source defines the degree set by irreducible character degrees and peakness by a greatest element in the divisibility order. Over the complex numbers, that degree is the dimension of a simple finite-dimensional representation. The paper defines solvability by a finite subnormal series with abelian factors.",
+          "hypotheses": "The witness carries a group structure and is finite. The degree set ranges over complex representations of this same group.",
+          "reviewer": "site-review-VAabzSI9w4JP3uWcRgUnEJZEN2RHCqDNA0-FkFuFK-o",
+          "scope": "This is the negative answer to the independent solvability question on page 9. The source gives it in Proposition 30 parts b and c. The structural dichotomy with conditions on a Frobenius complement is the later Conjecture 31.",
+          "source_statement": "The opening paragraph of Section 4.4 considers the converse of the implication under discussion. By Proposition 18 on page 7 this asks whether every finite peak group is solvable. Proposition 30 on page 12 supplies a finite nonsolvable peak group."
+        },
+        "dependencies": "Proposition 18 connects peakness with the group algebra decomposition. Equation five and Proposition 30 give the witnessed answer. The Lean statement uses Mathlib representations and group solvability.",
+        "domains": "The witness is a finite group. Its character degrees are natural numbers obtained from finite-dimensional representations over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "d1910a0048467d3b3ff39b6f5eebf707066163c482bc34c247417ed523edc02d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "59e4897765819b54316a93dfa31da11ab2855c0e0eb7c45d8c7091d8c31f32ad"
+        },
+        "nonvacuity": "The trivial representation gives a degree for any finite group. The existential condition demands an attained greatest degree. The group constructed on page 12 explicitly satisfies both conjuncts.",
+        "preparer": "site-publication-c3eb1f1d4b7e5b542441aa26a2753e1ca9fd768a",
+        "reviewer": "site-review-VAabzSI9w4JP3uWcRgUnEJZEN2RHCqDNA0-FkFuFK-o",
+        "source_sha256": "05420af7a3050603014e27d322bfacd762ec2ea8a3ff57794c9cead06773ad30",
+        "target_digest": "e3c448b57e3fffe101d91eff98d44e38327a41645a2e41a9f6b47b2551365d3d"
+      },
       "source": {
         "authors": [
           "Yuri Bahturin",
@@ -36,7 +60,7 @@
         "revision": "c3eb1f1d4b7e5b542441aa26a2753e1ca9fd768a",
         "sha256": "05420af7a3050603014e27d322bfacd762ec2ea8a3ff57794c9cead06773ad30"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e3c448b57e3fffe101d91eff98d44e38327a41645a2e41a9f6b47b2551365d3d"
     }
   }
