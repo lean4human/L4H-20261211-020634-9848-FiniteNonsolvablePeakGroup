@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-020634-9848-FiniteNonsolvablePeakGroup",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Must every finite peak group be solvable? The authors give a negative answer. There exists a finite group $G$ that is not solvable and whose irreducible complex character degrees have a greatest element in the divisibility order. Writing $d(G)$ for the set of these degrees, the peak condition is\n$$\n\\exists d\\in d(G)\\ \\forall e\\in d(G),\\quad e\\mid d.\n$$",
+          "title": "Existence of a finite nonsolvable peak group",
+          "value": "This result separates solvability from the existence of a greatest irreducible character degree in the divisibility order. The counterexample has an abelian Frobenius kernel and a nonsolvable quotient."
+        },
+        "zh": {
+          "statement": "每个有限峰群都可解吗？原作者给出了否定答案。存在一个不可解的有限群 $G$，其不可约复特征标的次数集合在整除偏序下有最大元。记该次数集合为 $d(G)$，峰群条件为\n$$\n\\exists d\\in d(G)\\ \\forall e\\in d(G),\\quad e\\mid d.\n$$",
+          "title": "有限不可解峰群的存在性",
+          "value": "该结果说明，不可约特征标次数在整除偏序下具有最大元，仍不足以推出群可解。反例具有阿贝尔 Frobenius 核和不可解的商群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yuri Bahturin",
+          "Lucio Centrone",
+          "Kauê Pereira"
+        ],
+        "locator": "Peak group and solvability definitions in Section 4 on page 7, the opening of Section 4.4 on page 9, and Section 4.5, Proposition 30 parts b and c, on page 12.",
+        "path": "README.md",
+        "prior_credit": "Bahturin, Centrone and Pereira give the counterexample. The fixed Trureturing development formalizes the peak property of the semidirect product and the nonsolvability of its special linear quotient.",
+        "revision": "c3eb1f1d4b7e5b542441aa26a2753e1ca9fd768a",
+        "sha256": "05420af7a3050603014e27d322bfacd762ec2ea8a3ff57794c9cead06773ad30"
+      },
+      "state": "preparing",
+      "target_digest": "e3c448b57e3fffe101d91eff98d44e38327a41645a2e41a9f6b47b2551365d3d"
+    }
+  }
 }
