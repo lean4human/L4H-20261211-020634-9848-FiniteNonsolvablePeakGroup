@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The group type has an identity even when trivial. The trivial group is solvable and cannot meet both conjuncts.",
+      "clause": "finite-group",
+      "conclusion": "The chosen finite group is the common witness for divisibility peakness and failure of group solvability.",
+      "definitions": "The group and finite type binders encode the group law and finiteness required of the source witness.",
+      "dependencies": "The clause uses the standard Mathlib group and finite type notions and the construction preceding Proposition 30.",
+      "hypotheses": "Finiteness attaches to the same carrier as the group structure, and the closed existence claim has no input group.",
+      "nonvacuity": "The finite semidirect product on page 12 gives a witness with a kernel of order 121 and complement of order 120.",
+      "quantifiers": "The outer existential chooses one carrier, one group structure on that carrier and its finiteness evidence before considering any degree.",
+      "scope_and_credit": "Bahturin, Centrone and Pereira consider finite peak groups in Section 4.4 and construct a finite counterexample in Section 4.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial irreducible representation contributes degree one. A zero-dimensional representation cannot satisfy the simple object condition.",
+      "clause": "irreducible-complex-degrees",
+      "conclusion": "The set contains precisely the occurring irreducible complex character degrees and disregards repeated values.",
+      "definitions": "A simple object in the category of finite-dimensional complex representations is irreducible. Its character degree equals the complex dimension.",
+      "dependencies": "The correspondence uses the ordinary equality between character degree and representation dimension over the complex numbers.",
+      "hypotheses": "The field is the complex numbers, which satisfy the source field assumptions, and all representations use the one selected finite group.",
+      "nonvacuity": "There is always a trivial irreducible complex character. The induced character of degree 120 for the source witness also belongs to its degree set.",
+      "quantifiers": "A natural number belongs to the degree set exactly when some simple finite-dimensional complex representation of the chosen group has that dimension.",
+      "scope_and_credit": "Page 7 gives the degree set. The representation category, simplicity and dimension use Mathlib conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton set satisfies the condition by reflexivity. If no degree is attained, the existential membership requirement fails.",
+      "clause": "greatest-degree-under-divisibility",
+      "conclusion": "The actual degree set has a greatest element in the divisibility order, as required by the source definition of a peak group.",
+      "definitions": "The relation is divisibility on positive character degrees. The universally quantified degree divides the chosen degree.",
+      "dependencies": "The definition is on page 7. Equation five supplies the degree set of the witness, and Proposition 18 gives the group algebra interpretation.",
+      "hypotheses": "Both the degree chosen as greatest and the arbitrary degree must belong to the irreducible degree set defined above.",
+      "nonvacuity": "Equation five gives the paper witness a degree of 120, which is divisible by each character degree of its complement and by itself.",
+      "quantifiers": "A single attained degree is chosen first, and the requirement applies universally to every degree of the same group.",
+      "scope_and_credit": "The peak property belongs to the finite group in Proposition 30 of Bahturin, Centrone and Pereira. Conjecture 31 is a distinct structural claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite abelian groups and the trivial group are solvable. Their peak property alone cannot satisfy the combined existential claim.",
+      "clause": "failure-of-solvability",
+      "conclusion": "There exists a finite nonsolvable peak group. This existential claim is the negative answer to the earlier universal solvability question.",
+      "definitions": "Group solvability is equivalent to the existence of a finite subnormal series from the identity subgroup to the group with abelian factors.",
+      "dependencies": "The paper defines solvability on page 7 and uses inheritance by subgroups on page 12. The fixed formal material uses inheritance by surjective images.",
+      "hypotheses": "The source proposition chooses a finite witness. Its nonsolvable subgroup supplies the paper proof, and the corresponding quotient also certifies nonsolvability.",
+      "nonvacuity": "The nonsolvable special linear complement of the explicit Frobenius group gives a finite group that is simultaneously peak and nonsolvable.",
+      "quantifiers": "The negated solvability applies to the same group that witnesses finiteness and divisibility-based peakness.",
+      "scope_and_credit": "Part b of Proposition 30 gives nonsolvability. Part c together with Proposition 18 gives peakness for the same witness in the original paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "59e4897765819b54316a93dfa31da11ab2855c0e0eb7c45d8c7091d8c31f32ad",
+  "repository": "lean4human/L4H-20261211-020634-9848-FiniteNonsolvablePeakGroup",
+  "reviewer_operation": "site-review-VAabzSI9w4JP3uWcRgUnEJZEN2RHCqDNA0-FkFuFK-o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete independent problem on page 9 asks whether peakness implies solvability for finite groups, via the group algebra equivalence in Proposition 18. Page 7 supplies the degree set, divisibility definition and solvability definition. Proposition 30 answers the question on page 12 with a single finite Frobenius group that is peak and nonsolvable. The frozen target gives the existential answer with all of its obligations. Its witness may be any finite group satisfying the two stated properties. Conjecture 31 on pages 12 and 13 adds a structural alternative and has its own permanent problem number.",
+  "source_digest": "05420af7a3050603014e27d322bfacd762ec2ea8a3ff57794c9cead06773ad30",
+  "target_id": "proposition"
+}
